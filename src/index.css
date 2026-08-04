@@ -1,0 +1,20 @@
+html, body { margin: 0; padding: 0; background: #080808; }
+body { font-family: 'Jost', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+#root { min-height: 100vh; }
+* { box-sizing: border-box; }
+a { color: #F3ECDD; text-decoration: none; }
+a:hover { color: #ffffff; }
+::selection { background: #F3ECDD; color: #080808; }
+input, select, textarea, button { font-family: inherit; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes textLoop { from { transform: rotateX(0deg); } to { transform: rotateX(360deg); } }
+
+[data-reveal] { opacity: 0; }
+
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #080808; }
+::-webkit-scrollbar-thumb { background: #24211d; border-radius: 9px; }
+
+.nav-link-mobile:hover { animation: textLoop 0.8s cubic-bezier(0.45, 0, 0.2, 1) both; color: #ffffff; }
