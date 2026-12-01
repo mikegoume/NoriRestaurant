@@ -5,7 +5,7 @@ import { BRAND } from '../data/brand';
 const LangContext = createContext(null);
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState('el');
 
   // Τίτλος καρτέλας, περιγραφή και lang του <html> ακολουθούν τη γλώσσα.
   useEffect(() => {
