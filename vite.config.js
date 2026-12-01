@@ -12,8 +12,8 @@ function brandHtml() {
       order: 'pre',
       handler(html) {
         const values = {
-          __BRAND_TITLE__: escapeHtml(BRAND.meta.title.en),
-          __BRAND_DESCRIPTION__: escapeHtml(BRAND.meta.description.en),
+          __BRAND_TITLE__: escapeHtml(BRAND.meta.title.el),
+          __BRAND_DESCRIPTION__: escapeHtml(BRAND.meta.description.el),
           __BRAND_FAVICON__: faviconDataUri(BRAND),
           __BRAND_THEME_COLOR__: BRAND.colors.background,
           __BRAND_THEME_CSS__: themeCss(BRAND.colors),
