@@ -2,15 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Demo: να μην εμφανίζεται στις μηχανές αναζήτησης. Σβήσε τη γραμμή όταν το site γίνει πραγματικό. -->
+    <meta name="robots" content="noindex" />
+    <!-- Τα __BRAND_*__ συμπληρώνονται από το src/data/brand.js (vite.config.js) -->
+    <title>__BRAND_TITLE__</title>
+    <meta name="description" content="__BRAND_DESCRIPTION__" />
+    <meta name="theme-color" content="__BRAND_THEME_COLOR__" />
+    <link rel="icon" type="image/svg+xml" href="__BRAND_FAVICON__" />
+    <style>__BRAND_THEME_CSS__</style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <title>Nori — Sushi & Wine, Heraklion</title>
   </head>
   <body>
     <div id="root"></div>

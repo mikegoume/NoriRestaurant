@@ -1,20 +1,138 @@
-html, body { margin: 0; padding: 0; background: #080808; }
+/* Τα χρώματα (--background, --text, --text-rgb, …) ορίζονται στο src/data/brand.js
+   και μπαίνουν ως <style> στο index.html από το vite.config.js. */
+
+html, body { margin: 0; padding: 0; background: var(--background); }
 body { font-family: 'Jost', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 #root { min-height: 100vh; }
 * { box-sizing: border-box; }
-a { color: #F3ECDD; text-decoration: none; }
-a:hover { color: #ffffff; }
-::selection { background: #F3ECDD; color: #080808; }
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--text-strong); }
+::selection { background: var(--text); color: var(--background); }
 input, select, textarea, button { font-family: inherit; }
 
 @keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes textLoop { from { transform: rotateX(0deg); } to { transform: rotateX(360deg); } }
+@keyframes kenBurns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2%, -1.5%, 0); }
+}
 
 [data-reveal] { opacity: 0; }
 
 ::-webkit-scrollbar { width: 9px; }
-::-webkit-scrollbar-track { background: #080808; }
-::-webkit-scrollbar-thumb { background: #24211d; border-radius: 9px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 9px; }
 
-.nav-link-mobile:hover { animation: textLoop 0.8s cubic-bezier(0.45, 0, 0.2, 1) both; color: #ffffff; }
+.nav-link-mobile:hover { animation: textLoop 0.8s cubic-bezier(0.45, 0, 0.2, 1) both; color: var(--text-strong); }
+
+/* Τίτλος hero: βασικό μέγεθος. Το useFitText το μικραίνει μόνο αν δεν χωράει. */
+.hero-title { font-size: clamp(56px, 9.5vw, 158px); }
+
+/* Hero φωτογραφία με αργό zoom (Ken Burns) */
+.hero-kenburns {
+  transform-origin: 60% 55%;
+  animation: kenBurns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns { animation: none; }
+}
+
+/* ---- Responsive breakpoints: tablet <=1279px, phone <=809px ---- */
+
+@media (max-width: 1279px) {
+  .nav-link-collapse { display: none !important; }
+}
+
+/* Logo στη μπάρα: μικραίνει στο κινητό για να χωράει μαζί με τα κουμπιά */
+.nav-logo { font-size: 25px; white-space: nowrap; }
+@media (max-width: 809px) {
+  .site-nav { gap: 6px !important; }
+  .nav-logo { font-size: 15px; letter-spacing: 0.05em !important; padding: 0 4px 0 2px !important; }
+  .nav-book { padding: 10px 9px !important; letter-spacing: 0.12em !important; }
+}
+@media (max-width: 374px) {
+  .nav-logo { font-size: 13px; }
+}
+
+/* Ονόματα πιάτων: στο desktop σε μία γραμμή, σε tablet/κινητό αναδιπλώνονται αντί να κόβονται */
+@media (max-width: 1279px) {
+  .menu-item-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25; }
+}
+@media (max-width: 809px) {
+  .menu-item-name { font-size: 17px !important; letter-spacing: 0.05em !important; hyphens: manual; overflow-wrap: anywhere; }
+}
+
+/* Home hero + side panels */
+.home-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 32%);
+  gap: 10px;
+  height: calc(100vh - 20px - var(--demo-space, 0px));
+  min-height: 0;
+  overflow: hidden;
+}
+.home-panels-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; }
+.home-panel { flex: 1 1 0; min-height: 0; }
+
+@media (max-width: 1279px) {
+  .home-hero-row { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; overflow: visible; }
+  .home-hero-main { height: 78vh; min-height: 480px; }
+  .home-panels-col { flex-direction: row; flex-wrap: wrap; }
+  .home-panel { flex: 1 1 240px; height: 280px; }
+}
+@media (max-width: 809px) {
+  .home-hero-main { height: 62vh; min-height: 420px; }
+  .home-panels-col { flex-direction: column; flex-wrap: nowrap; }
+  .home-panel { height: 200px; }
+}
+
+/* Sticky sidebar layout (About / Menu / Contact) */
+.sidebar-main { min-width: 0; }
+.sidebar-hero {
+  flex: 1 1 380px; position: sticky; top: 10px;
+  height: calc(100vh - 20px); min-height: 460px;
+  border-radius: 14px; overflow: hidden; background: var(--media);
+}
+@media (max-width: 1279px) {
+  .sidebar-hero { position: static; height: 56vh; min-height: 380px; }
+}
+@media (max-width: 809px) {
+  .sidebar-hero { height: 42vh; min-height: 280px; }
+}
+
+/* Menu item thumbnails: hidden on desktop, shown tablet/phone */
+.menu-item-thumb { display: none; }
+@media (max-width: 1279px) {
+  .menu-item-thumb {
+    display: block; flex: 0 0 84px; width: 84px; height: 84px;
+    border-radius: 8px; overflow: hidden; background: var(--media);
+  }
+  .menu-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+@media (max-width: 809px) {
+  .menu-item-thumb { flex: 0 0 68px; width: 68px; height: 68px; }
+}
+
+/* Ετικέτα «Demo» κάτω δεξιά. Η σελίδα κρατά ελεύθερη λωρίδα --demo-space στο τέλος
+   ώστε η ετικέτα να μην καλύπτει κουμπιά όταν φτάσεις στο κάτω μέρος. */
+.demo-badge {
+  position: fixed; right: 14px; bottom: 12px; z-index: 55;
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: calc(100vw - 28px);
+  padding: 7px 13px 7px 11px;
+  font-size: 10.5px; letter-spacing: 0.08em; line-height: 1.3; white-space: nowrap;
+  color: var(--text-desc);
+  background: rgb(var(--overlay-rgb) / 0.86);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(var(--text-rgb) / 0.12);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: color .25s ease, border-color .25s ease;
+}
+.demo-badge:hover { color: var(--text); border-color: rgb(var(--text-rgb) / 0.28); }
+.demo-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+@media (max-width: 809px) {
+  .demo-badge { right: 10px; bottom: 10px; font-size: 10px; padding: 6px 11px 6px 9px; }
+}

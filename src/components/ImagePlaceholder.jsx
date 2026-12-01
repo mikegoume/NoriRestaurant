@@ -1,9 +1,10 @@
-export default function ImagePlaceholder({ caption, style, src }) {
+export default function ImagePlaceholder({ caption, style, src, className }) {
   if (src) {
     return (
       <img
         src={src}
         alt={caption || ''}
+        className={className}
         style={{
           position: 'absolute',
           inset: 0,
@@ -29,8 +30,8 @@ export default function ImagePlaceholder({ caption, style, src }) {
         fontSize: '11px',
         letterSpacing: '0.12em',
         textTransform: 'uppercase',
-        color: '#4A463F',
-        background: '#101010',
+        color: 'var(--text-faint)',
+        background: 'var(--media)',
         ...style,
       }}
     >
